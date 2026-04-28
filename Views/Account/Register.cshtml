@@ -1,0 +1,76 @@
+﻿@model OnlineBookMS.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "用户注册";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">📚 用户注册</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Register" method="post" id="registerForm">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none" id="summaryErrors"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="UserName" class="form-label">用户名</label>
+                        <input asp-for="UserName" class="form-control" placeholder="请输入用户名" />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">邮箱</label>
+                        <input asp-for="Email" class="form-control" placeholder="请输入邮箱" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">密码</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="至少6位" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label">确认密码</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="再次输入密码" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">注 册</button>
+                </form>
+
+                <hr />
+                <p class="text-center mb-0">
+                    已有账号？<a asp-action="Login">立即登录</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // jQuery 前端额外验证：两次密码一致性实时提示
+        $("#registerForm").on("submit", function (e) {
+            var pwd = $("#Password").val();
+            var confirm = $("#ConfirmPassword").val();
+            if (pwd !== confirm) {
+                e.preventDefault();
+                $("#ConfirmPassword").addClass("is-invalid");
+            }
+        });
+        $("#ConfirmPassword").on("input", function () {
+            $(this).removeClass("is-invalid");
+        });
+
+        // 有 validation summary 内容时显示
+        var summary = document.getElementById("summaryErrors");
+        if (summary && summary.innerText.trim() !== "") {
+            summary.classList.remove("d-none");
+        }
+    </script>
+}
